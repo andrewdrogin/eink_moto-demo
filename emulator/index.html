@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-ink Moto Emulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>E-ink Moto</h1>
+  <select id="scenario" aria-label="Сценарій"></select>
+</header>
+
+<main>
+  <section class="device-col">
+    <div class="device" id="device">
+      <canvas id="screen" width="200" height="200" aria-label="Екран пристрою 200×200"></canvas>
+    </div>
+    <div class="row">
+      <button id="realsize" type="button">Реальний розмір</button>
+      <button id="boot" type="button">BOOT: прибуття / лишилось</button>
+      <button id="pwrShort" type="button">PWR коротко</button>
+      <button id="pwrLong" type="button">PWR довго</button>
+    </div>
+    <canvas id="map" width="440" height="320" aria-label="Мапа маршруту"></canvas>
+  </section>
+
+  <section class="ctrl-col">
+    <div class="row">
+      <button id="play" type="button" class="primary">▶</button>
+      <span class="speeds" role="group" aria-label="Швидкість відтворення">
+        <button data-mult="1" type="button">×1</button>
+        <button data-mult="5" type="button">×5</button>
+        <button data-mult="20" type="button" class="on">×20</button>
+        <button data-mult="60" type="button">×60</button>
+      </span>
+      <span id="clock" class="mono"></span>
+    </div>
+    <input id="scrub" type="range" min="0" max="100" step="1" value="0" aria-label="Час поїздки">
+
+    <fieldset>
+      <legend>Опції</legend>
+      <label><input type="checkbox" id="optDest" checked> Відстань до цілі і час</label>
+      <label><input type="checkbox" id="optStreet"> Назва вулиці біля повороту</label>
+      <label><input type="checkbox" id="optRally" checked> Стенограма поворотів</label>
+      <label><input type="checkbox" id="optCharging"> Заряджається</label>
+      <label class="slider">Заряд на старті <input type="range" id="optBattery" min="5" max="100" value="80"> <span id="optBatteryV">80%</span></label>
+      <button id="linkLoss" type="button">Втратити зв'язок на 40 с</button>
+    </fieldset>
+
+    <div class="panels">
+      <div class="panel">
+        <h2>Телефон (OsmAnd + GPS)</h2>
+        <dl id="phone"></dl>
+      </div>
+      <div class="panel">
+        <h2>Пристрій</h2>
+        <dl id="dev"></dl>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Події</h2>
+      <ol id="log"></ol>
+    </div>
+  </section>
+</main>
+<footer>Маршрути: OSRM, © OpenStreetMap contributors (ODbL). Енергія — оцінка, не вимір.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
